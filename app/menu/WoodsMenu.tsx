@@ -3583,19 +3583,19 @@ export default function WoodsSite({ photos = {} }: { photos?: Record<string, str
   }, []);
 
   return (
-    <div className="min-h-screen bg-clay/60 text-neutral-100" dir={dict.rtl ? "rtl" : "ltr"}>
+    <div className="min-h-screen bg-mist text-black antialiased" dir={dict.rtl ? "rtl" : "ltr"}>
    
 
       {/* Header */}
-      <header className="sticky top-0 z-40 backdrop-blur-lg bg-clay border-b border-white/10">
-        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center gap-3">
+      <header className="sticky top-0 z-40 backdrop-blur-md bg-mist/90 border-b border-driftwood/40">
+        <div className="mx-auto max-w-3xl px-5 py-4 flex items-center gap-3">
           {/* Brand left */}
           <div className="flex items-center">
             <Image
-              src="/woods-logo-hd.svg"
+              src="/woods-wordmark-clay.svg"
               alt="WOODS Logo"
-              width={100}
-              height={20}
+              width={96}
+              height={15}
               priority
             />
           </div>
@@ -3607,7 +3607,7 @@ export default function WoodsSite({ photos = {} }: { photos?: Record<string, str
           <button
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={menuOpen ? "Close Menu" : "Open Menu"}
-            className="ml-auto rounded-xl p-2 hover:bg-mist/80 border border-white/10"
+            className="ml-auto rounded-full p-2 text-clay hover:bg-beige/60 transition-colors"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -3633,7 +3633,7 @@ export default function WoodsSite({ photos = {} }: { photos?: Record<string, str
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: 400, opacity: 0 }}
             transition={{ type: "spring", stiffness: 280, damping: 28 }}
-            className="fixed top-0 inset-y-0 right-0 w-80 bg-clay/40 backdrop-blur-xl border-l border-white/10 z-50 flex flex-col"
+            className="fixed top-0 inset-y-0 right-0 w-80 bg-clay text-mist shadow-2xl z-50 flex flex-col"
           >
             {/* Header */}
             <div className="flex items-center justify-end p-4 border-b border-white/10">
@@ -3776,7 +3776,7 @@ export default function WoodsSite({ photos = {} }: { photos?: Record<string, str
       </AnimatePresence>
 
       {/* Main */}
-      <main className="relative mx-auto max-w-6xl px-4">
+      <main className="relative mx-auto max-w-3xl px-5">
   <AnimatePresence mode="wait">
     {route === "menu" && (
       <motion.section
@@ -3785,33 +3785,33 @@ export default function WoodsSite({ photos = {} }: { photos?: Record<string, str
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -8 }}
         transition={{ duration: 0.25 }}
-        className="py-6"
+        className="py-8"
       >
         {/* Search */}
         <div className="flex gap-3 items-center">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-white/50" />
+            <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-clay/50" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={dict.search}
-              className="w-full h-12 pl-9 pr-10 rounded-2xl border border-white/20 bg-white/10 placeholder-white/40 outline-none focus:ring-2 focus:ring-seafoam"
+              className="w-full h-12 pl-11 pr-10 rounded-full border border-driftwood/60 bg-white text-black placeholder-black/35 outline-none transition focus:border-seafoam focus:ring-4 focus:ring-seafoam/25"
             />
             {query && (
          <button
          type="button"
          aria-label={dict.clearSearch ?? "Clear search"}
          onClick={() => setQuery("")}
-         className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 hover:bg-white/20 focus:outline-none"
+         className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 hover:bg-beige/60 focus:outline-none"
        >
-         <X className="w-4 h-4 text-white/60" />
+         <X className="w-4 h-4 text-clay/60" />
        </button>
             )}
           </div>
         </div>
 
         {/* Category chips */}
-        <div className="mt-4 overflow-x-auto pb-2">
+        <div className="mt-5 -mx-5 px-5 overflow-x-auto pb-2 [scrollbar-width:none]">
           <div className="flex gap-2 min-w-max">
             <CategoryChip
               active={activeCat === "all"}
@@ -3833,7 +3833,7 @@ export default function WoodsSite({ photos = {} }: { photos?: Record<string, str
         {/* All vs Single view (global search forces All view) */}
         {showAllView ? (
           /* ---------------- ALL CATEGORIES ---------------- */
-          <div className="mt-6 space-y-10">
+          <div className="mt-10 space-y-14">
             {CATEGORY_META.map(({ id }) => {
               const subMap = grouped[id];
               if (!subMap) return null;
@@ -3843,16 +3843,16 @@ export default function WoodsSite({ photos = {} }: { photos?: Record<string, str
 
               return (
                 <section key={`cat-${id}`}>
-                  <header className="flex items-baseline justify-between mb-3">
-                    <h3 className="text-xl font-semibold">
+                  <header className="flex items-baseline gap-4 mb-5 pb-3 border-b border-driftwood/50">
+                    <h3 className="text-2xl font-light tracking-wide text-clay">
                       {tCategory(id as CategoryId)}
                     </h3>
-                    <span className="text-sm text-white/60">
+                    <span className="ms-auto text-xs uppercase tracking-[0.18em] text-black/40">
                       {dict.itemsCount(itemsFlat.length)}
                     </span>
                   </header>
 
-                  <div className="mt-4 space-y-6">
+                  <div className="space-y-5">
                     {subs.map((raw) => {
                       const items = subMap[raw] || [];
                       const sub = tSubcat(raw);
@@ -3861,21 +3861,20 @@ export default function WoodsSite({ photos = {} }: { photos?: Record<string, str
                       return (
                         <motion.article
                           key={`${id}-${raw}`}
-                          whileHover={{ y: -2 }}
-                          className="rounded-3xl border border-driftwood/30 bg-mist text-clay shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
+                          className="rounded-2xl border border-driftwood/40 bg-white shadow-[0_1px_2px_rgba(44,45,45,0.04),0_8px_24px_-12px_rgba(94,75,64,0.18)] overflow-hidden"
                         >
                           {/* sub header */}
-                          <header className="px-4 pt-4 pb-2 flex items-baseline justify-between">
-                            <h4 className="text-base font-semibold">{sub}</h4>
-                            <span className="text-xs text-black/50">
+                          <header className="px-5 pt-5 pb-1 flex items-baseline justify-between">
+                            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-clay/80">{sub}</h4>
+                            <span className="text-xs text-black/35 tabular-nums">
                               {items.length}
                             </span>
                           </header>
 
 
                           {/* items */}
-                          <div className="mt-3 mx-4 mb-4 rounded-3xl border border-driftwood/30 bg-mist text-clay">
-                            <ul className="divide-y divide-black/10">
+                          <div>
+                            <ul className="divide-y divide-driftwood/25">
                               {items.map((it) => {
                                 const txt = tItem(it.id);
                                 const frTxt = LANGS.fr.items[it.id];
@@ -3903,7 +3902,7 @@ export default function WoodsSite({ photos = {} }: { photos?: Record<string, str
           </div>
         ) : (
           /* ---------------- SINGLE ACTIVE CATEGORY (same look) ---------------- */
-          <div className="mt-6 space-y-10">
+          <div className="mt-10 space-y-14">
             {(() => {
               const id = activeCat as CategoryId;
               const subMap = grouped[id] || {};
@@ -3914,14 +3913,14 @@ export default function WoodsSite({ photos = {} }: { photos?: Record<string, str
 
               return (
                 <section key={`cat-${id}`}>
-                  <header className="flex items-baseline justify-between mb-3">
-                    <h3 className="text-xl font-semibold">{tCategory(id)}</h3>
-                    <span className="text-sm text-white/60">
+                  <header className="flex items-baseline gap-4 mb-5 pb-3 border-b border-driftwood/50">
+                    <h3 className="text-2xl font-light tracking-wide text-clay">{tCategory(id)}</h3>
+                    <span className="ms-auto text-xs uppercase tracking-[0.18em] text-black/40">
                       {dict.itemsCount(itemsFlat.length)}
                     </span>
                   </header>
 
-                  <div className="mt-4 space-y-6">
+                  <div className="space-y-5">
                     {subs.map((raw) => {
                       const items = subMap[raw] || [];
                       if (!items.length) return null;
@@ -3931,13 +3930,12 @@ export default function WoodsSite({ photos = {} }: { photos?: Record<string, str
                       return (
                         <motion.article
                           key={`${id}-${raw}`}
-                          whileHover={{ y: -2 }}
-                          className="rounded-3xl border border-driftwood/30 bg-mist text-clay shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
+                          className="rounded-2xl border border-driftwood/40 bg-white shadow-[0_1px_2px_rgba(44,45,45,0.04),0_8px_24px_-12px_rgba(94,75,64,0.18)] overflow-hidden"
                         >
                           {/* sub header */}
-                          <header className="px-4 pt-4 pb-2 flex items-baseline justify-between">
-                            <h4 className="text-base font-semibold">{sub}</h4>
-                            <span className="text-xs text-black/50">
+                          <header className="px-5 pt-5 pb-1 flex items-baseline justify-between">
+                            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-clay/80">{sub}</h4>
+                            <span className="text-xs text-black/35 tabular-nums">
                               {items.length}
                             </span>
                           </header>
@@ -3945,8 +3943,8 @@ export default function WoodsSite({ photos = {} }: { photos?: Record<string, str
                           
                 
                           {/* items */}
-                          <div className="mt-3 mx-4 mb-4 rounded-3xl border border-driftwood/30 bg-mist text-clay">
-                            <ul className="divide-y divide-black/10">
+                          <div>
+                            <ul className="divide-y divide-driftwood/25">
                               {items.map((it: MenuItem) => {
                                 const txt = tItem(it.id);
                                 const frTxt = LANGS.fr.items[it.id];
@@ -3988,12 +3986,12 @@ export default function WoodsSite({ photos = {} }: { photos?: Record<string, str
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] bg-mist/30 backdrop-blur-xl grid place-items-center p-6"
+            className="fixed inset-0 z-[60] bg-black/25 backdrop-blur-md grid place-items-center p-6"
           >
             <motion.div
               initial={{ y: 10, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              className="w-full max-w-md rounded-3xl border border-mist/20 bg-clay/30 p-6 shadow-2xl text-black text-center"
+              className="w-full max-w-sm rounded-3xl border border-driftwood/40 bg-mist p-7 shadow-2xl text-black text-center"
             >
               {/* 🔹 Logo centered */}
               <div className="flex justify-center mb-2">
@@ -4002,8 +4000,8 @@ export default function WoodsSite({ photos = {} }: { photos?: Record<string, str
 
               {/* Heading */}
               <div className="flex items-center justify-center gap-2 mb-3">
-                <Languages className="w-5 h-5 text-black" />
-                <h3 className="text-lg font-semibold">{dict.chooseLanguage}</h3>
+                <Languages className="w-5 h-5 text-clay" />
+                <h3 className="text-lg font-light tracking-wide text-clay">{dict.chooseLanguage}</h3>
               </div>
 
               {/* Language buttons */}
@@ -4064,7 +4062,7 @@ export default function WoodsSite({ photos = {} }: { photos?: Record<string, str
       </AnimatePresence>
 
       {/* Footer */}
-      <footer className="mt-12 pb-12 text-center text-xs text-white/50">
+      <footer className="mt-16 pb-24 text-center text-xs uppercase tracking-[0.2em] text-black/35">
         © {new Date().getFullYear()} {dict.brand}
       </footer>
 
@@ -4073,7 +4071,7 @@ export default function WoodsSite({ photos = {} }: { photos?: Record<string, str
         href="https://g.page/r/CWmPzYDdnzw5EAE/review"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-white text-black text-sm font-semibold px-4 py-3 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200"
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-white text-clay text-sm font-medium px-4 py-3 rounded-full border border-driftwood/50 shadow-[0_8px_24px_-8px_rgba(94,75,64,0.35)] hover:shadow-[0_12px_28px_-8px_rgba(94,75,64,0.45)] transition-shadow duration-200"
       >
         {/* Google G Logo */}
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" className="w-5 h-5 flex-shrink-0">
@@ -4096,7 +4094,7 @@ function LangBtn({ label, onClick }: { label: string; onClick: () => void }) {
   return (
     <button
       onClick={onClick}
-      className="w-full rounded-2xl px-4 py-3 border border-mist/30 bg-white/60 hover:bg-white/80 transition text-black text-sm text-left"
+      className="w-full rounded-full px-5 py-3 border border-driftwood/50 bg-white hover:border-clay hover:bg-beige/40 transition text-black text-sm text-center"
     >
       {label}
     </button>
@@ -4119,26 +4117,26 @@ function ItemRow({
   photo?: string;
 }) {
   return (
-    <li className="flex items-start gap-3 px-4 py-3">
+    <li className="flex items-center gap-4 px-5 py-4">
       {photo ? (
         <Image
           src={photo}
           alt={title}
           width={128}
           height={128}
-          sizes="64px"
+          sizes="72px"
           loading="lazy"
-          className="shrink-0 w-16 h-16 rounded-2xl object-cover border border-driftwood/40 bg-beige"
+          className="shrink-0 w-[72px] h-[72px] rounded-xl object-cover bg-beige"
         />
       ) : null}
       <div className="flex-1 min-w-0">
-        <div className="font-medium leading-tight line-clamp-2">{title}</div>
+        <div className="font-medium text-black leading-snug line-clamp-2">{title}</div>
         {frName && frName !== title ? (
-          <div className="text-xs text-black/40 leading-tight italic truncate">{frName}</div>
+          <div className="mt-0.5 text-xs text-black/40 leading-tight italic truncate">{frName}</div>
         ) : null}
-        {desc ? <div className="text-sm text-black/60 leading-snug line-clamp-2">{desc}</div> : null}
+        {desc ? <div className="mt-1 text-sm text-black/55 leading-snug line-clamp-2">{desc}</div> : null}
       </div>
-      <div className="shrink-0 pl-2 font-semibold tracking-tight">
+      <div className="shrink-0 ps-2 self-start pt-0.5 text-clay font-medium tabular-nums whitespace-nowrap">
         {typeof price === "number" ? priceFmt(price) : <span className="text-black/40">—</span>}
       </div>
     </li>
@@ -4160,8 +4158,8 @@ function CategoryChip({
     <button
       onClick={onClick}
       className={cx(
-        "inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-sm transition",
-        active ? "bg-seafoam text-black border-seafoam" : "border-white/20 hover:bg-white/10"
+        "inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm transition-colors whitespace-nowrap",
+        active ? "bg-clay text-mist border-clay" : "bg-white/70 text-clay border-driftwood/60 hover:border-clay hover:bg-white"
       )}
     >
       {icon}

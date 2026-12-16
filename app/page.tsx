@@ -1,16 +1,19 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center bg-black text-white">
-      <h1 className="text-5xl font-bold tracking-widest mb-4">WOODS</h1>
-      <p className="text-gray-400 mb-10 tracking-wide text-sm uppercase">Café · Restaurant</p>
+    <main className="min-h-screen flex flex-col items-center justify-center bg-mist text-clay px-6">
+      <Image src="/woods-logo.svg" alt="" width={56} height={118} priority className="mb-8 opacity-90" />
+      <Image src="/woods-wordmark-clay.svg" alt="WOODS" width={200} height={30} priority />
+      <p className="mt-5 mb-12 text-xs uppercase tracking-[0.35em] text-black/45">Café · Restaurant</p>
       <Link
         href="/menu"
-        className="border border-white px-8 py-3 text-sm tracking-widest uppercase hover:bg-white hover:text-black transition-colors duration-200"
+        className="rounded-full bg-clay text-mist px-10 py-3.5 text-xs uppercase tracking-[0.3em] shadow-[0_8px_24px_-10px_rgba(94,75,64,0.6)] hover:bg-black transition-colors duration-200"
       >
         Menu
       </Link>
+      <div className="mt-16 h-px w-16 bg-driftwood" />
     </main>
   );
 }
