@@ -4,7 +4,7 @@ import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
   title: "WOODS",
-  description: "WOODS Menu",
+  description: "WOODS Café-Restaurant : notre carte en 7 langues. Our menu in 7 languages."
 };
 
 export const viewport: Viewport = {
